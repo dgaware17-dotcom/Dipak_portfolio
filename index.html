@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO friendly title and description -->
+  <title>Dipak Gaware | Python Backend Developer (Fresher)</title>
+  <meta name="description" content="Portfolio of Dipak Gaware, a Fresher Python Backend Developer skilled in Python, FastAPI, SQL, MySQL, and REST API development. View projects and contact.">
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Font: Inter (modern, professional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       GLOBAL STYLES & VARIABLES (Premium dark theme)
+       ============================================================ */
+    :root {
+      --bg-dark: #0b1120;           /* Deep navy / charcoal background */
+      --bg-card: #131c2e;           /* Slightly lighter card background */
+      --bg-card-hover: #1a253b;     /* Hover state for cards */
+      --border-subtle: #253041;     /* Subtle borders */
+      --accent-blue: #3b82f6;       /* Electric blue accent */
+      --accent-cyan: #06b6d4;       /* Cyan accent */
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+      --text-light: #f1f5f9;        /* Main text */
+      --text-muted: #94a3b8;        /* Muted text */
+      --shadow-soft: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 25px 40px -12px rgba(59, 130, 246, 0.25);
+      --radius-card: 20px;
+      --radius-sm: 12px;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px; /* offset for fixed navbar */
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-light);
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--accent-blue);
+      transition: color 0.2s ease;
+    }
+    a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Utility spacing */
+    .section-padding {
+      padding: 5rem 0;
+    }
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 3.5rem 0;
+      }
+    }
+
+    /* Custom scrollbar (premium touch) */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-blue);
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      background-color: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--text-light) !important;
+      letter-spacing: -0.03em;
+    }
+    .navbar-brand span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--text-light) !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      font-size: 0.95rem;
+    }
+    .nav-link:hover {
+      background-color: rgba(59, 130, 246, 0.12);
+      color: var(--accent-blue) !important;
+    }
+
+    .navbar-toggler {
+      border: none;
+      padding: 0.5rem;
+      color: var(--text-light);
+      font-size: 1.5rem;
+    }
+    .navbar-toggler:focus {
+      box-shadow: none;
+      outline: 2px solid var(--accent-blue);
+    }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero {
+      padding: 6rem 0 5rem;
+      background: radial-gradient(ellipse at 70% 30%, rgba(59, 130, 246, 0.12), transparent 60%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero .hero-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-cyan);
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1.4rem;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      font-weight: 500;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero .btn-primary-custom {
+      background: var(--accent-gradient);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.5);
+      transition: all 0.25s ease;
+    }
+    .hero .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px -8px rgba(59, 130, 246, 0.6);
+      color: #ffffff;
+    }
+
+    .hero .btn-outline-custom {
+      background: transparent;
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-light);
+      font-weight: 500;
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.25s ease;
+    }
+    .hero .btn-outline-custom:hover {
+      border-color: var(--accent-blue);
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--accent-blue);
+    }
+
+    /* Profile image placeholder */
+    .profile-placeholder {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a253b, #0f172a);
+      border: 3px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.5rem;
+      margin: 0 auto;
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.3s ease;
+    }
+    .profile-placeholder:hover {
+      border-color: var(--accent-blue);
+    }
+    .profile-placeholder i {
+      font-size: 4.5rem;
+      color: var(--accent-blue);
+      margin-bottom: 0.8rem;
+      opacity: 0.7;
+    }
+    .profile-placeholder span {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      max-width: 180px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .hero .subtitle {
+        font-size: 1.2rem;
+      }
+      .profile-placeholder {
+        width: 220px;
+        height: 220px;
+        margin-top: 2rem;
+      }
+      .profile-placeholder i {
+        font-size: 3.5rem;
+      }
+    }
+
+    /* ============================================================
+       SECTION HEADERS
+       ============================================================ */
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+    .section-header .overline {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-cyan);
+      margin-bottom: 0.75rem;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+       ============================================================ */
+    .about-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.3s ease;
+    }
+    .about-content:hover {
+      box-shadow: var(--shadow-hover);
+    }
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+    .about-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       SKILLS SECTION
+       ============================================================ */
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 2rem 1.5rem;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-soft);
+      height: 100%;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-blue);
+      background: var(--bg-card-hover);
+    }
+    .skill-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(59, 130, 246, 0.12);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--accent-blue);
+      margin-bottom: 1.5rem;
+      transition: background 0.2s ease;
+    }
+    .skill-card:hover .skill-icon {
+      background: rgba(59, 130, 246, 0.2);
+    }
+    .skill-card h5 {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      font-size: 1.15rem;
+    }
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    /* Skill badges inside card */
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+    .skill-badge {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--text-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      transition: background 0.2s ease;
+    }
+    .skill-badge:hover {
+      background: rgba(59, 130, 246, 0.25);
+    }
+
+    /* ============================================================
+       PROJECT CARDS
+       ============================================================ */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-soft);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-blue);
+      background: var(--bg-card-hover);
+    }
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.12);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+    .project-card h4 {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      font-size: 1.4rem;
+    }
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.2rem 0 1.5rem;
+    }
+    .tech-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--text-light);
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+    .project-features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1.5rem;
+    }
+    .project-features li {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .project-features li i {
+      color: var(--accent-cyan);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+    }
+    .project-link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-blue);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      align-self: flex-start;
+      transition: all 0.2s ease;
+      background: rgba(59, 130, 246, 0.05);
+    }
+    .project-link:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+    .project-link i {
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+    .project-link:hover i {
+      transform: translateX(4px);
+    }
+
+    /* ============================================================
+       EDUCATION TIMELINE
+       ============================================================ */
+    .education-timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+    .education-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.8rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-blue), var(--accent-cyan), transparent);
+    }
+    .edu-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      margin-bottom: 1.8rem;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s ease;
+    }
+    .edu-item:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-blue);
+    }
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -2.5rem;
+      top: 2rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      border: 3px solid var(--bg-dark);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .edu-item .edu-year {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .edu-item h4 {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 1.3rem;
+    }
+    .edu-item .edu-college {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+    .edu-item .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .edu-item .edu-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .edu-item .edu-meta i {
+      color: var(--accent-blue);
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+       ============================================================ */
+    .contact-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2.8rem;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.3s ease;
+    }
+    .contact-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.8rem 0;
+    }
+    .contact-item .icon-box {
+      width: 48px;
+      height: 48px;
+      background: rgba(59, 130, 246, 0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .contact-item:hover .icon-box {
+      background: rgba(59, 130, 246, 0.25);
+    }
+    .contact-item .content {
+      overflow: hidden;
+    }
+    .contact-item .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 0.1rem;
+    }
+    .contact-item .value {
+      font-weight: 500;
+      color: var(--text-light);
+      word-break: break-word;
+    }
+    .contact-item .value a {
+      color: var(--text-light);
+    }
+    .contact-item .value a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Contact form UI (non-functional but styled) */
+    .contact-form .form-control {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-light);
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .contact-form .form-control:focus {
+      background: var(--bg-dark);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      color: var(--text-light);
+    }
+    .contact-form .form-control::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+    .contact-form .form-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .btn-contact {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      width: 100%;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.5);
+    }
+    .btn-contact:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px -8px rgba(59, 130, 246, 0.6);
+      color: #ffffff;
+    }
+
+    /* Social placeholder links */
+    .social-placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 0.5rem 0;
+      transition: color 0.2s ease;
+    }
+    .social-placeholder:hover {
+      color: var(--accent-cyan);
+    }
+    .social-placeholder i {
+      font-size: 1.2rem;
+      color: var(--accent-blue);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.5rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footer .footer-name {
+      font-weight: 600;
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    .footer .footer-role {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+    }
+    .footer a {
+      color: var(--text-muted);
+      margin: 0 0.6rem;
+      font-size: 1.3rem;
+      transition: color 0.2s ease;
+    }
+    .footer a:hover {
+      color: var(--accent-blue);
+    }
+    .footer .copyright {
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      opacity: 0.8;
+    }
+
+    /* ============================================================
+       ACCESSIBILITY & FOCUS
+       ============================================================ */
+    .btn:focus-visible,
+    a:focus-visible,
+    .form-control:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* ============================================================
+       RESPONSIVE FINE-TUNING
+       ============================================================ */
+    @media (max-width: 576px) {
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+      .contact-card {
+        padding: 2rem 1.5rem;
+      }
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+      .about-content {
+        padding: 1.8rem;
+      }
+      .education-timeline {
+        padding-left: 1.8rem;
+      }
+      .edu-item::before {
+        left: -1.8rem;
+        width: 14px;
+        height: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <span>&lt;</span>Dipak<span>/&gt;</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-badge">
+            <i class="bi bi-stars me-1"></i> Fresher · Open to opportunities
+          </div>
+          <h1>
+            Hi, I'm <span style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;">Dipak Gaware</span>
+          </h1>
+          <div class="subtitle">Python Backend Developer</div>
+          <p class="lead">
+            I'm a detail-oriented Electronics &amp; Telecommunication Engineering graduate transitioning into backend software development. 
+            I build reliable RESTful APIs using Python, FastAPI, SQL, and MySQL.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#projects" class="btn btn-primary-custom">
+              <i class="bi bi-code-slash me-2"></i>View My Projects
+            </a>
+            <a href="#contact" class="btn btn-outline-custom">
+              <i class="bi bi-envelope me-2"></i>Contact Me
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <!-- Profile image placeholder with instructions -->
+          <div class="profile-placeholder">
+            <i class="bi bi-person-badge"></i>
+            <span>Replace this placeholder with your professional photo (e.g., <code>profile.jpg</code>)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+       ============================================================ -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="overline">About me</span>
+        <h2>Professional Summary</h2>
+        <p>My journey from engineering to backend development.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="about-content">
+            <p>
+              I am a detail-oriented <strong>Electronics and Telecommunication Engineering</strong> graduate 
+              seeking an entry-level <strong>Python Backend Developer</strong> role. I am eager to apply 
+              my hands-on knowledge of <strong>Python, FastAPI, SQL, and MySQL</strong> to build reliable 
+              RESTful APIs and contribute to scalable backend software development.
+            </p>
+            <p>
+              My transition from ENTC engineering into backend software development stems from a genuine 
+              passion for programming and system design. During my academic projects, I discovered that 
+              I enjoy designing database schemas, building API endpoints, and ensuring that backend logic 
+              is clean, secure, and efficient.
+            </p>
+            <p>
+              I am particularly interested in <strong>API development</strong> and <strong>database management</strong>. 
+              I continuously learn and refine my skills by building projects, testing APIs with Postman, 
+              and managing code with GitHub. I am looking for an opportunity where I can contribute, 
+              learn from experienced engineers, and grow as a backend developer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TECHNICAL SKILLS SECTION
+       ============================================================ -->
+  <section id="skills" class="section-padding" style="background: rgba(19, 28, 46, 0.5);">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="overline">What I work with</span>
+        <h2>Technical Skills</h2>
+        <p>Technologies and tools I use to build backend systems.</p>
+      </div>
+      <div class="row g-4">
+        <!-- Backend & Programming -->
+        <div class="col-md-6 col-lg-3">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-filetype-py"></i></div>
+            <h5>Backend &amp; Programming</h5>
+            <p>Core language and framework for building APIs and backend logic.</p>
+            <div class="skill-badges">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">FastAPI</span>
+            </div>
+          </div>
+        </div>
+        <!-- Databases -->
+        <div class="col-md-6 col-lg-3">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-database"></i></div>
+            <h5>Databases</h5>
+            <p>Writing queries, designing schemas, and managing relational data.</p>
+            <div class="skill-badges">
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">MySQL</span>
+            </div>
+          </div>
+        </div>
+        <!-- Web Technologies -->
+        <div class="col-md-6 col-lg-3">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-code-slash"></i></div>
+            <h5>Web Technologies</h5>
+            <p>Frontend fundamentals to support and understand full-stack flows.</p>
+            <div class="skill-badges">
+              <span class="skill-badge">HTML</span>
+              <span class="skill-badge">CSS</span>
+              <span class="skill-badge">JavaScript</span>
+            </div>
+          </div>
+        </div>
+        <!-- Developer Tools -->
+        <div class="col-md-6 col-lg-3">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-tools"></i></div>
+            <h5>Developer Tools</h5>
+            <p>Version control, API testing, and code editing tools.</p>
+            <div class="skill-badges">
+              <span class="skill-badge">GitHub</span>
+              <span class="skill-badge">VS Code</span>
+              <span class="skill-badge">Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS SECTION
+       ============================================================ -->
+  <section id="projects" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="overline">Academic work</span>
+        <h2>Projects</h2>
+        <p>Hands-on projects demonstrating my backend development skills.</p>
+      </div>
+      <div class="row g-4">
+        <!-- Project 1: Hotel Billing Software -->
+        <div class="col-lg-6">
+          <div class="project-card">
+            <span class="project-tag"><i class="bi bi-receipt me-1"></i>Backend System</span>
+            <h4>Hotel Billing Software</h4>
+            <p>
+              A backend hotel billing system built with Python and FastAPI to manage menu items, 
+              customer orders, and automated bill generation.
+            </p>
+            <ul class="project-features">
+              <li><i class="bi bi-check-circle-fill"></i> Normalized relational database tables in MySQL for orders, itemized billing, tax calculations, and payment statuses</li>
+              <li><i class="bi bi-check-circle-fill"></i> RESTful API endpoints for order creation, bill calculation, and billing history retrieval</li>
+              <li><i class="bi bi-check-circle-fill"></i> API responses validated using Postman</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">MySQL</span>
+              <span class="tech-badge">Postman</span>
+            </div>
+            <!-- Placeholder GitHub link - replace with actual URL -->
+            <a href="https://github.com/your-username/hotel-billing-software" class="project-link" target="_blank" rel="noopener" aria-label="View Hotel Billing Software on GitHub">
+              <i class="bi bi-github"></i> View on GitHub
+            </a>
+          </div>
+        </div>
+        <!-- Project 2: Blog API -->
+        <div class="col-lg-6">
+          <div class="project-card">
+            <span class="project-tag"><i class="bi bi-journal-code me-1"></i>REST API</span>
+            <h4>Blog API</h4>
+            <p>
+              A backend RESTful API service for a blogging platform built with Python and FastAPI, 
+              supporting full CRUD operations.
+            </p>
+            <ul class="project-features">
+              <li><i class="bi bi-check-circle-fill"></i> Relational database tables and SQL queries in MySQL to store and manage blog posts and related records</li>
+              <li><i class="bi bi-check-circle-fill"></i> Structured API endpoints supporting Create, Read, Update, and Delete (CRUD) operations</li>
+              <li><i class="bi bi-check-circle-fill"></i> API routes, request payloads, and response status codes tested using Postman</li>
+              <li><i class="bi bi-check-circle-fill"></i> Source code managed via GitHub</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">MySQL</span>
+              <span class="tech-badge">Postman</span>
+              <span class="tech-badge">GitHub</span>
+            </div>
+            <!-- Placeholder GitHub link - replace with actual URL -->
+            <a href="https://github.com/your-username/blog-api" class="project-link" target="_blank" rel="noopener" aria-label="View Blog API on GitHub">
+              <i class="bi bi-github"></i> View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <p class="text-muted" style="font-size: 0.85rem;">
+          <i class="bi bi-info-circle me-1"></i>
+          Replace the placeholder GitHub URLs with your actual repository links.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EDUCATION SECTION
+       ============================================================ -->
+  <section id="education" class="section-padding" style="background: rgba(19, 28, 46, 0.5);">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="overline">Academic background</span>
+        <h2>Education</h2>
+        <p>My formal education and academic achievements.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="education-timeline">
+            <!-- Education item -->
+            <div class="edu-item">
+              <div class="edu-year">2022 – 2026</div>
+              <h4>Bachelor of Engineering (B.E.)</h4>
+              <div class="edu-college">
+                <i class="bi bi-building me-2"></i>Dr. Vithalrao Vikhe Patil College of Engineering, Ahilyanagar
+              </div>
+              <div class="edu-meta">
+                <span><i class="bi bi-book"></i> Electronics &amp; Telecommunication Engineering (ENTC)</span>
+                <span><i class="bi bi-award"></i> CGPA: 6.69</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+       ============================================================ -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="overline">Let's connect</span>
+        <h2>Get in Touch</h2>
+        <p>I'm actively looking for opportunities. Feel free to reach out!</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <!-- Contact Information -->
+        <div class="col-lg-5">
+          <div class="contact-card h-100">
+            <h5 class="mb-4" style="font-weight: 600;">Contact Information</h5>
+
+            <!-- Phone -->
+            <div class="contact-item">
+              <div class="icon-box"><i class="bi bi-telephone"></i></div>
+              <div class="content">
+                <div class="label">Phone</div>
+                <div class="value">
+                  <a href="tel:+918381068413">+91 83810 68413</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-item">
+              <div class="icon-box"><i class="bi bi-envelope"></i></div>
+              <div class="content">
+                <div class="label">Email</div>
+                <div class="value">
+                  <a href="mailto:dgaware17@gmail.com">dgaware17@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="contact-item">
+              <div class="icon-box"><i class="bi bi-geo-alt"></i></div>
+              <div class="content">
+                <div class="label">Location</div>
+                <div class="value">Dhait Nagar, Ambad, District Jalna, Maharashtra, India</div>
+              </div>
+            </div>
+
+            <!-- Social placeholder links -->
+            <div class="mt-4 pt-3" style="border-top: 1px solid var(--border-subtle);">
+              <h6 style="font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Connect with me</h6>
+              <!-- Replace placeholder URLs with your actual profile links -->
+              <a href="https://linkedin.com/in/your-username" class="social-placeholder" target="_blank" rel="noopener">
+                <i class="bi bi-linkedin"></i> linkedin.com/in/your-username
+                <span style="font-size: 0.7rem; color: var(--accent-cyan); margin-left: 0.3rem;">(replace)</span>
+              </a>
+              <br>
+              <a href="https://github.com/your-username" class="social-placeholder" target="_blank" rel="noopener">
+                <i class="bi bi-github"></i> github.com/your-username
+                <span style="font-size: 0.7rem; color: var(--accent-cyan); margin-left: 0.3rem;">(replace)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form UI -->
+        <div class="col-lg-7">
+          <div class="contact-card h-100">
+            <h5 class="mb-4" style="font-weight: 600;">Send a Message</h5>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('This is a demo form. Please connect via email or phone.');">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="Your name" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactEmail" class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="contactEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="col-12">
+                  <label for="contactSubject" class="form-label">Subject</label>
+                  <input type="text" class="form-control" id="contactSubject" placeholder="Job opportunity / Project inquiry" required>
+                </div>
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label">Message</label>
+                  <textarea class="form-control" id="contactMessage" rows="4" placeholder="Write your message here..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-contact">
+                    <i class="bi bi-send me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+          <div class="footer-name">Gaware Dipak Balasaheb</div>
+          <div class="footer-role">Python Backend Developer</div>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <!-- Replace placeholder social links with your actual profiles -->
+          <a href="https://github.com/your-username" aria-label="GitHub" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+          <a href="https://linkedin.com/in/your-username" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:dgaware17@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          <a href="tel:+918381068413" aria-label="Phone"><i class="bi bi-telephone"></i></a>
+          <div class="copyright">
+            © 2025 Gaware Dipak Balasaheb. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) – needed for navbar collapse -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
